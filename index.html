@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fundamentos do Sucesso Empresarial | Ferramentas Estratégicas</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg: #0f0a1e;
+      --card: #1a1430;
+      --accent: #00c6ff;
+      --accent2: #0072ff;
+      --accent3: #ff6b6b;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --text: #f0f0f0;
+      --muted: #b0b0d0;
+    }
+
+    * { 
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 20% 80%, #1a2a6c, var(--bg) 60%);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Partículas de fundo */
+    #particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      background: var(--accent);
+      border-radius: 50%;
+      opacity: 0.2;
+      animation: float 20s infinite linear;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(180deg); }
+    }
+
+    /* Cabeçalho */
+    header {
+      padding: 4rem 1.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 50% 50%, rgba(0, 114, 255, 0.15), transparent 70%);
+      z-index: -1;
+    }
+
+    .title-container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .main-title {
+      font-size: 3rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 1rem;
+    }
+
+    .subtitle {
+      font-size: 1.3rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    /* Seções */
+    section {
+      max-width: 1200px;
+      margin: auto;
+      padding: 3rem 1.5rem;
+      position: relative;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 2px;
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: linear-gradient(145deg, rgba(26, 20, 48, 0.9), rgba(10, 5, 30, 0.9));
+      border-radius: 1.5rem;
+      padding: 2rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease;
+      border: 1px solid rgba(0, 114, 255, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(0, 114, 255, 0.2);
+    }
+
+    .card-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: var(--accent);
+    }
+
+    /* Canvas Interativo */
+    .canvas-container {
+      background: rgba(26, 20, 48, 0.8);
+      border-radius: 1rem;
+      padding: 2rem;
+      margin: 2rem 0;
+      border: 1px solid rgba(0, 114, 255, 0.3);
+    }
+
+    .canvas-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 1rem;
+      max-width: 900px;
+      margin: 2rem auto;
+    }
+
+    .canvas-block {
+      background: rgba(0, 114, 255, 0.1);
+      border: 2px dashed rgba(0, 114, 255, 0.3);
+      border-radius: 0.5rem;
+      padding: 1rem;
+      min-height: 120px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .canvas-block:hover {
+      background: rgba(0, 114, 255, 0.2);
+      border-color: var(--accent);
+    }
+
+    .canvas-block.active {
+      background: rgba(0, 114, 255, 0.3);
+      border-style: solid;
+      border-color: var(--accent);
+    }
+
+    .canvas-block.center {
+      grid-column: 2;
+      grid-row: 2;
+      background: rgba(0, 198, 255, 0.1);
+      border-color: rgba(0, 198, 255, 0.5);
+    }
+
+    /* Matriz SWOT */
+    .swot-matrix {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 1rem;
+      max-width: 800px;
+      margin: 2rem auto;
+    }
+
+    .swot-quadrant {
+      padding: 1.5rem;
+      border-radius: 0.75rem;
+      min-height: 180px;
+    }
+
+    .strengths {
+      background: rgba(34, 197, 94, 0.1);
+      border: 2px solid rgba(34, 197, 94, 0.3);
+    }
+
+    .weaknesses {
+      background: rgba(245, 158, 11, 0.1);
+      border: 2px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .opportunities {
+      background: rgba(0, 198, 255, 0.1);
+      border: 2px solid rgba(0, 198, 255, 0.3);
+    }
+
+    .threats {
+      background: rgba(255, 107, 107, 0.1);
+      border: 2px solid rgba(255, 107, 107, 0.3);
+    }
+
+    /* PDCA - VERSÃO SIMPLIFICADA E CORRIGIDA */
+    .pdca-simple-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+      margin: 3rem 0;
+      padding: 1.5rem;
+      background: rgba(26, 20, 48, 0.6);
+      border-radius: 1rem;
+      border: 1px solid rgba(0, 114, 255, 0.2);
+    }
+
+    .pdca-simple-step {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.5rem;
+      border-radius: 0.75rem;
+      min-width: 180px;
+      transition: transform 0.3s ease;
+    }
+
+    .pdca-simple-step:hover {
+      transform: translateY(-5px);
+    }
+
+    .pdca-plan {
+      background: rgba(0, 114, 255, 0.1);
+      border: 2px solid var(--accent2);
+    }
+
+    .pdca-do {
+      background: rgba(34, 197, 94, 0.1);
+      border: 2px solid var(--success);
+    }
+
+    .pdca-check {
+      background: rgba(245, 158, 11, 0.1);
+      border: 2px solid var(--warning);
+    }
+
+    .pdca-act {
+      background: rgba(255, 107, 107, 0.1);
+      border: 2px solid var(--accent3);
+    }
+
+    .step-number {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    .pdca-plan .step-number {
+      background: var(--accent2);
+      color: white;
+    }
+
+    .pdca-do .step-number {
+      background: var(--success);
+      color: white;
+    }
+
+    .pdca-check .step-number {
+      background: var(--warning);
+      color: white;
+    }
+
+    .pdca-act .step-number {
+      background: var(--accent3);
+      color: white;
+    }
+
+    .pdca-arrow {
+      font-size: 1.5rem;
+      color: var(--accent);
+      padding: 0 0.5rem;
+    }
+
+    .pdca-loop-arrow {
+      font-size: 2rem;
+      color: var(--accent);
+      margin-left: 1rem;
+      animation: rotate 4s linear infinite;
+    }
+
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Comparação Empreendedorismo vs Startup */
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 2rem 0;
+      background: rgba(26, 20, 48, 0.8);
+      border-radius: 0.75rem;
+      overflow: hidden;
+    }
+
+    .comparison-table th {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      padding: 1.2rem;
+      text-align: center;
+    }
+
+    .comparison-table td {
+      padding: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .comparison-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Elementos Interativos */
+    .input-field {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(0, 114, 255, 0.3);
+      border-radius: 0.5rem;
+      padding: 0.75rem 1rem;
+      color: var(--text);
+      width: 100%;
+      margin: 0.5rem 0;
+      font-family: inherit;
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(0, 114, 255, 0.2);
+    }
+
+    .btn {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border: none;
+      border-radius: 0.75rem;
+      padding: 1rem 2rem;
+      font-size: 1rem;
+      cursor: pointer;
+      color: white;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0, 114, 255, 0.3);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--accent);
+      color: var(--accent);
+    }
+
+    /* Animações */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsividade */
+    @media (max-width: 768px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .canvas-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(9, auto);
+      }
+      
+      .canvas-block {
+        min-height: 100px;
+      }
+      
+      .canvas-block.center {
+        grid-column: 1;
+        grid-row: 5;
+      }
+      
+      .comparison-table {
+        display: block;
+        overflow-x: auto;
+      }
+      
+      /* PDCA Responsivo */
+      .pdca-simple-container {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      
+      .pdca-arrow {
+        transform: rotate(90deg);
+        padding: 0.5rem 0;
+        text-align: center;
+      }
+      
+      .pdca-loop-arrow {
+        margin-left: 0;
+        margin-top: 1rem;
+        text-align: center;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .main-title {
+        font-size: 2.2rem;
+      }
+      
+      .section-title {
+        font-size: 1.8rem;
+      }
+      
+      .pdca-simple-step {
+        min-width: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Partículas de fundo -->
+  <div id="particles"></div>
+
+  <!-- Cabeçalho -->
+  <header>
+    <div class="header-bg"></div>
+    <div class="title-container">
+      <h1 class="main-title">Fundamentos do Sucesso Empresarial</h1>
+      <p class="subtitle">Domine as ferramentas estratégicas: Canvas, SWOT, PDCA e Plano de Negócios</p>
+      <p style="color: var(--muted); max-width: 700px; margin: 0 auto;">
+        Transforme ideias em negócios sustentáveis com metodologias validadas e pensamento estratégico
+      </p>
+    </div>
+  </header>
+
+  <!-- Seção 1: Empreendedorismo vs Startup -->
+  <section>
+    <h2 class="section-title fade-in">🚀 Empreendedorismo vs Startup</h2>
+    <p class="fade-in" style="margin-bottom: 2rem;">Entenda as diferenças fundamentais entre esses dois conceitos:</p>
+    
+    <table class="comparison-table fade-in">
+      <thead>
+        <tr>
+          <th>Aspecto</th>
+          <th>Empreendedorismo</th>
+          <th>Startup</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Foco Principal</strong></td>
+          <td>Criar e gerenciar negócios</td>
+          <td>Inovação e crescimento rápido</td>
+        </tr>
+        <tr>
+          <td><strong>Escalabilidade</strong></td>
+          <td>Não é obrigatória</td>
+          <td>Essencial para o modelo</td>
+        </tr>
+        <tr>
+          <td><strong>Modelo de Negócio</strong></td>
+          <td>Pode ser tradicional</td>
+          <td>Busca ser repetível/expansível</td>
+        </tr>
+        <tr>
+          <td><strong>Crescimento</strong></td>
+          <td>Pode ser gradual</td>
+          <td>Busca crescimento acelerado</td>
+        </tr>
+        <tr>
+          <td><strong>Inovação</strong></td>
+          <td>Nem sempre presente</td>
+          <td>Característica fundamental</td>
+        </tr>
+        <tr>
+          <td><strong>Investimento</strong></td>
+          <td>Próprio, empréstimos</td>
+          <td>Angel investors, VCs</td>
+        </tr>
+      </tbody>
+    </table>
+    
+    <div class="grid" style="margin-top: 3rem;">
+      <div class="card fade-in">
+        <div class="card-icon">👨‍💼</div>
+        <h3>Empreendedorismo Tradicional</h3>
+        <p>Restaurantes, lojas, consultorias - negócios que resolvem problemas locais ou específicos.</p>
+        <ul style="margin-top: 1rem; padding-left: 1.2rem;">
+          <li>Gestão focada em operações</li>
+          <li>Crescimento linear</li>
+          <li>Lucro desde o início</li>
+        </ul>
+      </div>
+      
+      <div class="card fade-in">
+        <div class="card-icon">🚀</div>
+        <h3>Startup</h3>
+        <p>Aplicativos, SaaS, marketplaces - soluções escaláveis com potencial de mercado global.</p>
+        <ul style="margin-top: 1rem; padding-left: 1.2rem;">
+          <li>Gestão focada em crescimento</li>
+          <li>Crescimento exponencial</li>
+          <li>Valorização futura</li>
+        </ul>
+      </div>
+      
+      <div class="card fade-in">
+        <div class="card-icon">🔄</div>
+        <h3>Qual Escolher?</h3>
+        <p>Depende do seu objetivo, recursos e apetite por risco.</p>
+        <div style="margin-top: 1rem; padding: 1rem; background: rgba(0,114,255,0.1); border-radius: 0.5rem;">
+          <p style="font-size: 0.9rem; margin: 0;"><i class="fas fa-lightbulb" style="color: var(--accent);"></i> <strong>Dica:</strong> Comece com MVP e valide antes de escalar</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção 2: Business Model Canvas -->
+  <section>
+    <h2 class="section-title fade-in">🎨 Business Model Canvas</h2>
+    <p class="fade-in">Preencha os blocos do Canvas para estruturar seu modelo de negócio:</p>
+    
+    <div class="canvas-container fade-in">
+      <div class="canvas-grid">
+        <!-- Linha 1 -->
+        <div class="canvas-block" data-block="1" onclick="showBlockInfo(1)">
+          <h4 style="margin: 0 0 0.5rem 0;">1. Segmentos de Clientes</h4>
+          <textarea class="input-field" placeholder="Para quem você cria valor?" rows="2"></textarea>
+        </div>
+        
+        <div class="canvas-block" data-block="2" onclick="showBlockInfo(2)">
+          <h4 style="margin: 0 0 0.5rem 0;">2. Proposta de Valor</h4>
+          <textarea class="input-field" placeholder="Que problema resolve?" rows="2"></textarea>
+        </div>
+        
+        <div class="canvas-block" data-block="3" onclick="showBlockInfo(3)">
+          <h4 style="margin: 0 0 0.5rem 0;">3. Canais</h4>
+          <textarea class="input-field" placeholder="Como alcança clientes?" rows="2"></textarea>
+        </div>
+        
+        <!-- Linha 2 -->
+        <div class="canvas-block" data-block="4" onclick="showBlockInfo(4)">
+          <h4 style="margin: 0 0 0.5rem 0;">4. Relacionamento</h4>
+          <textarea class="input-field" placeholder="Tipo de interação?" rows="2"></textarea>
+        </div>
+        
+        <div class="canvas-block center" data-block="value" onclick="showBlockInfo('value')">
+          <h3 style="margin: 0; text-align: center;">VALOR</h3>
+          <p style="font-size: 0.9rem; margin: 0.5rem 0 0 0; text-align: center;">Oferta ao Cliente</p>
+        </div>
+        
+        <div class="canvas-block" data-block="5" onclick="showBlockInfo(5)">
+          <h4 style="margin: 0 0 0.5rem 0;">5. Fontes de Receita</h4>
+          <textarea class="input-field" placeholder="Como ganha dinheiro?" rows="2"></textarea>
+        </div>
+        
+        <!-- Linha 3 -->
+        <div class="canvas-block" data-block="6" onclick="showBlockInfo(6)">
+          <h4 style="margin: 0 0 0.5rem 0;">6. Recursos-Chave</h4>
+          <textarea class="input-field" placeholder="O que precisa?" rows="2"></textarea>
+        </div>
+        
+        <div class="canvas-block" data-block="7" onclick="showBlockInfo(7)">
+          <h4 style="margin: 0 0 0.5rem 0;">7. Atividades-Chave</h4>
+          <textarea class="input-field" placeholder="O que faz diariamente?" rows="2"></textarea>
+        </div>
+        
+        <div class="canvas-block" data-block="8" onclick="showBlockInfo(8)">
+          <h4 style="margin: 0 0 0.5rem 0;">8. Parcerias-Chave</h4>
+          <textarea class="input-field" placeholder="Quem são os aliados?" rows="2"></textarea>
+        </div>
+      </div>
+      
+      <!-- Bloco 9 separado -->
+      <div style="max-width: 300px; margin: 2rem auto;">
+        <div class="canvas-block" data-block="9" onclick="showBlockInfo(9)" style="min-height: auto;">
+          <h4 style="margin: 0 0 0.5rem 0;">9. Estrutura de Custos</h4>
+          <textarea class="input-field" placeholder="Quais são os custos?" rows="2"></textarea>
+        </div>
+      </div>
+      
+      <div style="text-align: center; margin-top: 2rem;">
+        <button class="btn" onclick="generateCanvasSummary()">
+          <i class="fas fa-download" style="margin-right: 8px;"></i> Gerar Resumo do Canvas
+        </button>
+      </div>
+      
+      <div id="canvasSummary" style="display: none; margin-top: 2rem; padding: 1.5rem; background: rgba(0,0,0,0.2); border-radius: 0.75rem;">
+        <h3>Resumo do Seu Canvas</h3>
+        <div id="summaryContent"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção 3: Análise SWOT -->
+  <section>
+    <h2 class="section-title fade-in">📊 Análise SWOT/FOFA</h2>
+    <p class="fade-in">Preencha cada quadrante da análise SWOT do seu negócio:</p>
+    
+    <div class="swot-matrix fade-in">
+      <div class="swot-quadrant strengths">
+        <h3 style="color: var(--success); margin-bottom: 1rem;">FORÇAS (S)</h3>
+        <textarea class="input-field" placeholder="Pontos fortes internos..." rows="4"></textarea>
+        <p style="font-size: 0.8rem; margin-top: 0.5rem; color: rgba(34,197,94,0.8);">
+          <i class="fas fa-check-circle"></i> O que fazemos bem?
+        </p>
+      </div>
+      
+      <div class="swot-quadrant opportunities">
+        <h3 style="color: var(--accent); margin-bottom: 1rem;">OPORTUNIDADES (O)</h3>
+        <textarea class="input-field" placeholder="Favoráveis externos..." rows="4"></textarea>
+        <p style="font-size: 0.8rem; margin-top: 0.5rem; color: rgba(0,198,255,0.8);">
+          <i class="fas fa-bullseye"></i> O que podemos aproveitar?
+        </p>
+      </div>
+      
+      <div class="swot-quadrant weaknesses">
+        <h3 style="color: var(--warning); margin-bottom: 1rem;">FRAQUEZAS (W)</h3>
+        <textarea class="input-field" placeholder="Pontos fracos internos..." rows="4"></textarea>
+        <p style="font-size: 0.8rem; margin-top: 0.5rem; color: rgba(245,158,11,0.8);">
+          <i class="fas fa-exclamation-triangle"></i> Onde podemos melhorar?
+        </p>
+      </div>
+      
+      <div class="swot-quadrant threats">
+        <h3 style="color: var(--accent3); margin-bottom: 1rem;">AMEAÇAS (T)</h3>
+        <textarea class="input-field" placeholder="Desfavoráveis externos..." rows="4"></textarea>
+        <p style="font-size: 0.8rem; margin-top: 0.5rem; color: rgba(255,107,107,0.8);">
+          <i class="fas fa-shield-alt"></i> Quais são os riscos?
+        </p>
+      </div>
+    </div>
+    
+    <div style="text-align: center; margin-top: 2rem;">
+      <button class="btn" onclick="analyzeSWOT()">
+        <i class="fas fa-chart-line" style="margin-right: 8px;"></i> Analisar Matriz SWOT
+      </button>
+    </div>
+    
+    <div id="swotAnalysis" style="display: none; margin-top: 2rem;">
+      <div class="card">
+        <h3>Estratégias Baseadas na Análise SWOT</h3>
+        <div id="strategiesList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção 4: PDCA - VERSÃO CORRIGIDA -->
+  <section>
+    <h2 class="section-title fade-in">🔄 Ciclo PDCA</h2>
+    <p class="fade-in">Implemente a melhoria contínua no seu negócio com o ciclo PDCA:</p>
+    
+    <!-- Container simplificado para o PDCA -->
+    <div class="pdca-simple-container fade-in">
+      <div class="pdca-simple-step pdca-plan">
+        <div class="step-number">1</div>
+        <div class="step-content">
+          <h3>PLANEJAR</h3>
+          <p>Definir objetivos e planos</p>
+        </div>
+      </div>
+      
+      <div class="pdca-arrow">→</div>
+      
+      <div class="pdca-simple-step pdca-do">
+        <div class="step-number">2</div>
+        <div class="step-content">
+          <h3>EXECUTAR</h3>
+          <p>Implementar o plano</p>
+        </div>
+      </div>
+      
+      <div class="pdca-arrow">→</div>
+      
+      <div class="pdca-simple-step pdca-check">
+        <div class="step-number">3</div>
+        <div class="step-content">
+          <h3>VERIFICAR</h3>
+          <p>Monitorar resultados</p>
+        </div>
+      </div>
+      
+      <div class="pdca-arrow">→</div>
+      
+      <div class="pdca-simple-step pdca-act">
+        <div class="step-number">4</div>
+        <div class="step-content">
+          <h3>AGIR</h3>
+          <p>Tomar ações corretivas</p>
+        </div>
+      </div>
+      
+      <div class="pdca-loop-arrow">↻</div>
+    </div>
+    
+    <div class="grid" style="margin-top: 2rem;">
+      <div class="card fade-in">
+        <div class="card-icon">📝</div>
+        <h3>PLAN (Planejar)</h3>
+        <ul style="margin-top: 1rem;">
+          <li>Definir objetivos SMART</li>
+          <li>Estabelecer métricas (KPIs)</li>
+          <li>Criar plano de ação detalhado</li>
+        </ul>
+        <button class="btn btn-outline" style="margin-top: 1rem; width: 100%;" onclick="showPDCAExample('plan')">Ver Exemplo</button>
+      </div>
+      
+      <div class="card fade-in">
+        <div class="card-icon">⚡</div>
+        <h3>DO (Executar)</h3>
+        <ul style="margin-top: 1rem;">
+          <li>Implementar o plano</li>
+          <li>Coletar dados</li>
+          <li>Treinar equipe</li>
+        </ul>
+        <button class="btn btn-outline" style="margin-top: 1rem; width: 100%;" onclick="showPDCAExample('do')">Ver Exemplo</button>
+      </div>
+      
+      <div class="card fade-in">
+        <div class="card-icon">📊</div>
+        <h3>CHECK (Verificar)</h3>
+        <ul style="margin-top: 1rem;">
+          <li>Comparar resultados vs metas</li>
+          <li>Identificar desvios</li>
+          <li>Analisar causas</li>
+        </ul>
+        <button class="btn btn-outline" style="margin-top: 1rem; width: 100%;" onclick="showPDCAExample('check')">Ver Exemplo</button>
+      </div>
+      
+      <div class="card fade-in">
+        <div class="card-icon">🔄</div>
+        <h3>ACT (Agir)</h3>
+        <ul style="margin-top: 1rem;">
+          <li>Tomar ações corretivas</li>
+          <li>Padronizar melhorias</li>
+          <li>Reiniciar o ciclo</li>
+        </ul>
+        <button class="btn btn-outline" style="margin-top: 1rem; width: 100%;" onclick="showPDCAExample('act')">Ver Exemplo</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção 5: Plano de Negócios Completo -->
+  <section>
+    <h2 class="section-title fade-in">📋 Plano de Negócios Completo</h2>
+    <p class="fade-in">Use o simulador para estruturar seu plano de negócios passo a passo:</p>
+    
+    <div class="canvas-container fade-in">
+      <h3>Simulador de Plano de Negócios</h3>
+      <p>Complete cada seção do seu plano de negócios:</p>
+      
+      <div style="margin: 2rem 0;">
+        <div style="display: flex; align-items: center; margin-bottom: 1.5rem;">
+          <div style="width: 40px; height: 40px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem; font-weight: bold;">1</div>
+          <div style="flex-grow: 1;">
+            <h4 style="margin: 0 0 0.5rem 0;">Resumo Executivo</h4>
+            <textarea class="input-field" placeholder="Visão geral do negócio em 1-2 parágrafos..." rows="3"></textarea>
+          </div>
+        </div>
+        
+        <div style="display: flex; align-items: center; margin-bottom: 1.5rem;">
+          <div style="width: 40px; height: 40px; background: var(--accent2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem; font-weight: bold;">2</div>
+          <div style="flex-grow: 1;">
+            <h4 style="margin: 0 0 0.5rem 0;">Análise de Mercado</h4>
+            <textarea class="input-field" placeholder="Público-alvo, concorrência, tendências..." rows="3"></textarea>
+          </div>
+        </div>
+        
+        <div style="display: flex; align-items: center; margin-bottom: 1.5rem;">
+          <div style="width: 40px; height: 40px; background: var(--success); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem; font-weight: bold;">3</div>
+          <div style="flex-grow: 1;">
+            <h4 style="margin: 0 0 0.5rem 0;">Estratégia de Marketing</h4>
+            <textarea class="input-field" placeholder="Como atrair e conquistar clientes..." rows="3"></textarea>
+          </div>
+        </div>
+        
+        <div style="display: flex; align-items: center; margin-bottom: 1.5rem;">
+          <div style="width: 40px; height: 40px; background: var(--warning); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem; font-weight: bold;">4</div>
+          <div style="flex-grow: 1;">
+            <h4 style="margin: 0 0 0.5rem 0;">Plano Financeiro</h4>
+            <textarea class="input-field" placeholder="Projeções, investimentos, fluxo de caixa..." rows="3"></textarea>
+          </div>
+        </div>
+        
+        <div style="display: flex; align-items: center;">
+          <div style="width: 40px; height: 40px; background: var(--accent3); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem; font-weight: bold;">5</div>
+          <div style="flex-grow: 1;">
+            <h4 style="margin: 0 0 0.5rem 0;">Análise de Riscos</h4>
+            <textarea class="input-field" placeholder="Principais riscos e estratégias de mitigação..." rows="3"></textarea>
+          </div>
+        </div>
+      </div>
+      
+      <div style="text-align: center;">
+        <button class="btn" onclick="generateBusinessPlan()">
+          <i class="fas fa-file-pdf" style="margin-right: 8px;"></i> Gerar Plano de Negócios
+        </button>
+      </div>
+      
+      <div id="businessPlanOutput" style="display: none; margin-top: 2rem; padding: 1.5rem; background: rgba(0,0,0,0.2); border-radius: 0.75rem;">
+        <h3>Seu Plano de Negócios Gerado</h3>
+        <div id="planContent"></div>
+        <button class="btn btn-outline" style="margin-top: 1rem;" onclick="downloadPlan()">
+          <i class="fas fa-download" style="margin-right: 8px;"></i> Baixar como PDF
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção 6: Integração das Ferramentas -->
+  <section>
+    <h2 class="section-title fade-in">🧩 Integrando Todas as Ferramentas</h2>
+    
+    <div class="grid" style="margin-top: 2rem;">
+      <div class="card fade-in">
+        <div class="card-icon">🎯</div>
+        <h3>Fluxo de Trabalho Recomendado</h3>
+        <ol style="margin-top: 1rem; padding-left: 1.2rem;">
+          <li>Comece com o Canvas (visão macro)</li>
+          <li>Faça análise SWOT (contexto)</li>
+          <li>Desenvolva Plano de Negócios (detalhes)</li>
+          <li>Implemente com PDCA (execução)</li>
+          <li>Itere baseado em resultados</li>
+        </ol>
+      </div>
+      
+      <div class="card fade-in">
+        <div class="card-icon">📈</div>
+        <h3>Métricas de Sucesso</h3>
+        <ul style="margin-top: 1rem;">
+          <li><strong>Canvas:</strong> Proposta de valor clara</li>
+          <li><strong>SWOT:</strong> Mais oportunidades que ameaças</li>
+          <li><strong>Plano:</strong> Viabilidade financeira comprovada</li>
+          <li><strong>PDCA:</strong> Melhoria contínua mensurável</li>
+        </ul>
+      </div>
+      
+      <div class="card fade-in">
+        <div class="card-icon">💡</div>
+        <h3>Dicas Finais</h3>
+        <ul style="margin-top: 1rem;">
+          <li>Valide antes de investir muito</li>
+          <li>Seja flexível - planos mudam</li>
+          <li>Foco no cliente sempre</li>
+          <li>Aprenda com os erros</li>
+          <li>Celebre pequenas vitórias</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div style="text-align: center; margin-top: 3rem;">
+      <div class="card" style="max-width: 600px; margin: 0 auto;">
+        <h3>Pronto para Começar?</h3>
+        <p style="margin: 1rem 0;">Use estas ferramentas para transformar sua ideia em um negócio real e sustentável.</p>
+        <button class="btn" onclick="startBusinessJourney()" style="padding: 1rem 3rem;">
+          <i class="fas fa-rocket" style="margin-right: 10px;"></i> Iniciar Minha Jornada Empresarial
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rodapé -->
+  <footer style="text-align: center; padding: 3rem 1rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid rgba(0,114,255,0.2);">
+    <div style="max-width: 800px; margin: 0 auto;">
+      <p><strong>Fundamentos do Sucesso Empresarial</strong> - Ferramentas estratégicas para empreendedores</p>
+      <p style="margin-top: 1rem; font-size: 0.8rem; opacity: 0.7;">
+        Desenvolvido para a disciplina de Empreendedorismo | Tema 02
+      </p>
+      <div style="margin-top: 2rem;">
+        <p style="font-size: 0.75rem; opacity: 0.5;">
+          Baseado em: Business Model Canvas, Análise SWOT, PDCA e metodologias de planejamento de negócios
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Inicializar partículas de fundo
+    function initParticles() {
+      const particlesContainer = document.getElementById('particles');
+      const particleCount = 30;
+      
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        
+        const size = Math.random() * 4 + 1;
+        const x = Math.random() * 100;
+        const y = Math.random() * 100;
+        const delay = Math.random() * 20;
+        const duration = Math.random() * 10 + 15;
+        
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        particle.style.left = `${x}%`;
+        particle.style.top = `${y}%`;
+        particle.style.animationDelay = `${delay}s`;
+        particle.style.animationDuration = `${duration}s`;
+        
+        particlesContainer.appendChild(particle);
+      }
+    }
+    
+    // Animações de entrada
+    function initScrollAnimations() {
+      const fadeElements = document.querySelectorAll('.fade-in');
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.1 });
+      
+      fadeElements.forEach(el => observer.observe(el));
+    }
+    
+    // Informações dos blocos do Canvas
+    function showBlockInfo(blockNumber) {
+      const blockInfo = {
+        1: "Segmentos de Clientes: Grupos diferentes de pessoas ou organizações que sua empresa pretende alcançar e servir.",
+        2: "Proposta de Valor: Conjunto de produtos e serviços que criam valor para um Segmento de Clientes específico.",
+        3: "Canais: Como sua empresa se comunica e alcança seus Segmentos de Clientes para entregar uma Proposta de Valor.",
+        4: "Relacionamento com Clientes: Tipos de relacionamento que uma empresa estabelece com Segmentos de Clientes específicos.",
+        5: "Fontes de Receita: Caixa que uma empresa gera de cada Segmento de Clientes.",
+        6: "Recursos-Chave: Ativos mais importantes necessários para fazer um modelo de negócio funcionar.",
+        7: "Atividades-Chave: Ações mais importantes que uma empresa deve realizar para fazer seu modelo de negócio funcionar.",
+        8: "Parcerias-Chave: Rede de fornecedores e parceiros que tornam o modelo de negócio eficaz.",
+        9: "Estrutura de Custos: Todos os custos incorridos para operar um modelo de negócio.",
+        'value': "Oferta de Valor: O centro do Canvas, onde você conecta o que oferece (Proposta) para quem oferece (Segmentos)."
+      };
+      
+      alert(blockInfo[blockNumber] || "Informação não disponível");
+    }
+    
+    // Gerar resumo do Canvas
+    function generateCanvasSummary() {
+      const blocks = document.querySelectorAll('.canvas-block:not(.center)');
+      let summary = '<div style="column-count: 2; column-gap: 2rem;">';
+      
+      blocks.forEach(block => {
+        const blockNumber = block.getAttribute('data-block');
+        const textarea = block.querySelector('textarea');
+        const value = textarea.value.trim();
+        
+        if (value) {
+          const blockNames = {
+            '1': 'Segmentos de Clientes',
+            '2': 'Proposta de Valor',
+            '3': 'Canais',
+            '4': 'Relacionamento',
+            '5': 'Fontes de Receita',
+            '6': 'Recursos-Chave',
+            '7': 'Atividades-Chave',
+            '8': 'Parcerias-Chave',
+            '9': 'Estrutura de Custos'
+          };
+          
+          summary += `<p><strong>${blockNames[blockNumber]}:</strong> ${value}</p>`;
+        }
+      });
+      
+      summary += '</div>';
+      
+      if (summary === '<div style="column-count: 2; column-gap: 2rem;"></div>') {
+        summary = '<p>Preencha pelo menos um bloco do Canvas para gerar o resumo.</p>';
+      }
+      
+      document.getElementById('summaryContent').innerHTML = summary;
+      document.getElementById('canvasSummary').style.display = 'block';
+    }
+    
+    // Analisar matriz SWOT
+    function analyzeSWOT() {
+      const quadrants = document.querySelectorAll('.swot-quadrant textarea');
+      let hasContent = false;
+      
+      quadrants.forEach(textarea => {
+        if (textarea.value.trim()) {
+          hasContent = true;
+        }
+      });
+      
+      if (!hasContent) {
+        alert('Preencha pelo menos um quadrante da matriz SWOT para gerar a análise.');
+        return;
+      }
+      
+      let strategies = '<h4>Estratégias Sugeridas:</h4><ul>';
+      
+      // Estratégias SO (Forças + Oportunidades)
+      strategies += '<li><strong>Estratégias SO:</strong> Use forças para aproveitar oportunidades</li>';
+      
+      // Estratégias WO (Fraquezas + Oportunidades)
+      strategies += '<li><strong>Estratégias WO:</strong> Supere fraquezas aproveitando oportunidades</li>';
+      
+      // Estratégias ST (Forças + Ameaças)
+      strategies += '<li><strong>Estratégias ST:</strong> Use forças para minimizar ameaças</li>';
+      
+      // Estratégias WT (Fraquezas + Ameaças)
+      strategies += '<li><strong>Estratégias WT:</strong> Desenvolva planos defensivos</li>';
+      
+      strategies += '</ul>';
+      strategies += '<p style="margin-top: 1rem;"><strong>Dica:</strong> Combine elementos de quadrantes opostos para criar estratégias eficazes.</p>';
+      
+      document.getElementById('strategiesList').innerHTML = strategies;
+      document.getElementById('swotAnalysis').style.display = 'block';
+    }
+    
+    // Exemplos PDCA
+    function showPDCAExample(phase) {
+      const examples = {
+        plan: "Exemplo PLAN: Objetivo: Aumentar vendas em 20% no próximo trimestre. Métricas: Número de leads, taxa de conversão. Plano: Campanha de marketing digital, treinamento da equipe de vendas.",
+        do: "Exemplo DO: Implementar campanha nas redes sociais, enviar emails marketing, realizar treinamento da equipe, monitorar resultados diariamente.",
+        check: "Exemplo CHECK: Após 30 dias: Vendas aumentaram 15% (meta: 20%). Analisar: Taxa de conversão baixa no site. Causa: Formulário de contato muito complexo.",
+        act: "Exemplo ACT: Simplificar formulário de contato, adicionar chat online, padronizar novo processo de captura de leads, reiniciar ciclo com novas metas."
+      };
+      
+      alert(examples[phase] || "Exemplo não disponível.");
+    }
+    
+    // Gerar plano de negócios
+    function generateBusinessPlan() {
+      const sections = document.querySelectorAll('.canvas-container textarea');
+      let hasContent = false;
+      
+      sections.forEach(textarea => {
+        if (textarea.value.trim()) {
+          hasContent = true;
+        }
+      });
+      
+      if (!hasContent) {
+        alert('Preencha pelo menos uma seção do plano de negócios para gerar o documento.');
+        return;
+      }
+      
+      let plan = '<div style="line-height: 1.6;">';
+      plan += '<h4 style="color: var(--accent); margin-top: 1rem;">📄 PLANO DE NEGÓCIOS</h4>';
+      plan += '<p><strong>Data de Criação:</strong> ' + new Date().toLocaleDateString('pt-BR') + '</p>';
+      
+      const sectionTitles = [
+        'Resumo Executivo',
+        'Análise de Mercado',
+        'Estratégia de Marketing',
+        'Plano Financeiro',
+        'Análise de Riscos'
+      ];
+      
+      sections.forEach((textarea, index) => {
+        if (textarea.value.trim()) {
+          plan += `<h4 style="margin-top: 1.5rem;">${sectionTitles[index] || 'Seção ' + (index + 1)}</h4>`;
+          plan += `<p>${textarea.value.replace(/\n/g, '<br>')}</p>`;
+        }
+      });
+      
+      plan += '<hr style="margin: 2rem 0; border-color: rgba(255,255,255,0.1);">';
+      plan += '<p><strong>Próximos Passos Recomendados:</strong></p>';
+      plan += '<ol>';
+      plan += '<li>Validar plano com mentores ou consultores</li>';
+      plan += '<li>Desenvolver MVP (Produto Mínimo Viável)</li>';
+      plan += '<li>Buscar feedback de potenciais clientes</li>';
+      plan += '<li>Refinar estratégias baseado no feedback</li>';
+      plan += '<li>Iniciar implementação gradual</li>';
+      plan += '</ol>';
+      plan += '</div>';
+      
+      document.getElementById('planContent').innerHTML = plan;
+      document.getElementById('businessPlanOutput').style.display = 'block';
+    }
+    
+    // Download do plano (simulado)
+    function downloadPlan() {
+      alert('Em um sistema real, esta função geraria um arquivo PDF. Por enquanto, use Ctrl+P para imprimir/salvar como PDF.');
+      window.print();
+    }
+    
+    // Iniciar jornada empresarial
+    function startBusinessJourney() {
+      const modal = document.createElement('div');
+      modal.style.position = 'fixed';
+      modal.style.top = '0';
+      modal.style.left = '0';
+      modal.style.width = '100%';
+      modal.style.height = '100%';
+      modal.style.backgroundColor = 'rgba(0,0,0,0.8)';
+      modal.style.display = 'flex';
+      modal.style.alignItems = 'center';
+      modal.style.justifyContent = 'center';
+      modal.style.zIndex = '1000';
+      
+      modal.innerHTML = `
+        <div style="background: var(--card); padding: 2rem; border-radius: 1rem; max-width: 500px; width: 90%; border: 2px solid var(--accent);">
+          <h2 style="color: var(--accent); margin-bottom: 1rem;">🚀 Jornada Iniciada!</h2>
+          <p>Sua jornada empreendedora está oficialmente começando. Aqui está seu roteiro:</p>
+          <ol style="margin: 1rem 0 1rem 1.5rem;">
+            <li><strong>Semana 1:</strong> Valide sua ideia com 10 potenciais clientes</li>
+            <li><strong>Semana 2:</strong> Complete o Canvas do seu modelo de negócio</li>
+            <li><strong>Semana 3:</strong> Faça análise SWOT do mercado</li>
+            <li><strong>Semana 4:</strong> Desenvolva MVP (Produto Mínimo Viável)</li>
+            <li><strong>Mês 2:</strong> Implemente ciclo PDCA para melhorias</li>
+          </ol>
+          <p><strong>Dica:</strong> Comece pequeno, valide rápido, escale com sabedoria.</p>
+          <div style="text-align: center; margin-top: 2rem;">
+            <button class="btn" onclick="this.parentElement.parentElement.remove()" style="padding: 0.75rem 2rem;">
+              Vamos lá! 💪
+            </button>
+          </div>
+        </div>
+      `;
+      
+      document.body.appendChild(modal);
+    }
+    
+    // Inicializar quando a página carregar
+    document.addEventListener('DOMContentLoaded', () => {
+      initParticles();
+      initScrollAnimations();
+    });
+  </script>
+</body>
+</html>
